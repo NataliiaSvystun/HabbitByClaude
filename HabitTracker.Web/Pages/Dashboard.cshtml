@@ -1,0 +1,84 @@
+@page
+@model HabitTracker.Web.Pages.DashboardModel
+@{
+    ViewData["Title"] = "Dashboard";
+}
+
+<h1 class="mb-4">Dashboard</h1>
+
+@if (Model.ErrorMessage is not null)
+{
+    <div class="alert alert-warning">@Model.ErrorMessage</div>
+}
+
+<div id="milestone-toast-container" class="toast-container position-fixed top-0 end-0 p-3" style="z-index: 1080;"></div>
+
+@if (Model.Habits.Count == 0)
+{
+    <div class="alert alert-info">
+        You don't have any active habits yet. <a asp-page="/Habits/Create">Create your first habit</a>.
+    </div>
+}
+else
+{
+    <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-3">
+        @foreach (var habit in Model.Habits)
+        {
+            <div class="col">
+                <div class="card h-100">
+                    <div class="card-body">
+                        <h5 class="card-title">
+                            <a asp-page="/Habits/Details" asp-route-id="@habit.Id">@habit.Name</a>
+                        </h5>
+                        @if (!string.IsNullOrWhiteSpace(habit.Description))
+                        {
+                            <p class="card-text text-muted">@habit.Description</p>
+                        }
+                        <p class="mb-1">Current streak: <strong>@habit.CurrentStreak</strong> day(s)</p>
+                        <p class="mb-3">Best streak: <strong>@habit.BestStreak</strong> day(s)</p>
+
+                        @if (habit.CompletedToday)
+                        {
+                            <span class="badge text-bg-success">Checked in today</span>
+                        }
+                        else if (habit.Status == HabitTracker.Domain.Enums.HabitStatus.Active)
+                        {
+                            <form method="post" asp-page-handler="CheckIn" asp-route-habitId="@habit.Id">
+                                <button type="submit" class="btn btn-primary btn-sm">Check in today</button>
+                            </form>
+                        }
+                        else
+                        {
+                            <span class="badge text-bg-secondary">@habit.Status</span>
+                        }
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+}
+
+@section Scripts {
+    <script src="https://cdn.jsdelivr.net/npm/@@microsoft/signalr@8.0.7/dist/browser/signalr.min.js"></script>
+    <script>
+        const connection = new signalR.HubConnectionBuilder()
+            .withUrl("/hubs/notifications")
+            .withAutomaticReconnect()
+            .build();
+
+        connection.on("ReceiveMilestone", function (message) {
+            const container = document.getElementById("milestone-toast-container");
+            const toastEl = document.createElement("div");
+            toastEl.className = "toast align-items-center text-bg-success border-0";
+            toastEl.setAttribute("role", "alert");
+            toastEl.innerHTML = `<div class="d-flex">
+                <div class="toast-body">${message.message}</div>
+                <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"></button>
+            </div>`;
+            container.appendChild(toastEl);
+            new bootstrap.Toast(toastEl).show();
+        });
+
+        connection.start().catch(err => console.error(err.toString()));
+    </script>
+}

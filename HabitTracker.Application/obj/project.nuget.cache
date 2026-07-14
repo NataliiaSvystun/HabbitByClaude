@@ -1,0 +1,10 @@
+{
+  "version": 2,
+  "dgSpecHash": "OGjEC6Fo4VU=",
+  "success": true,
+  "projectFilePath": "C:\\claude project\\Habbit-tracker\\HabitTracker.Application\\HabitTracker.Application.csproj",
+  "expectedPackageFiles": [
+    "C:\\Users\\nsvystun\\.nuget\\packages\\microsoft.extensions.dependencyinjection.abstractions\\9.0.9\\microsoft.extensions.dependencyinjection.abstractions.9.0.9.nupkg.sha512"
+  ],
+  "logs": []
+}

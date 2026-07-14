@@ -1,0 +1,35 @@
+@page
+@model HabitTracker.Web.Pages.Account.LoginModel
+@{
+    ViewData["Title"] = "Sign in";
+    Layout = null;
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Habit Tracker</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" />
+</head>
+<body>
+    <div class="container d-flex align-items-center justify-content-center" style="min-height: 100vh;">
+        <div class="card shadow-sm" style="width: 100%; max-width: 400px;">
+            <div class="card-body p-4">
+                <h1 class="h3 mb-3 text-center">Habit Tracker</h1>
+                <p class="text-muted text-center mb-4">Build streaks. Stay consistent.</p>
+                <form method="post">
+                    <input type="hidden" asp-for="ReturnUrl" />
+                    <button type="submit" name="provider" value="Google" class="btn btn-outline-dark w-100 mb-2">
+                        Sign in with Google
+                    </button>
+                    <button type="submit" name="provider" value="GitHub" class="btn btn-dark w-100">
+                        Sign in with GitHub
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,305 @@
+{
+  "format": 1,
+  "restore": {
+    "C:\\claude project\\Habbit-tracker\\HabitTracker.Web\\HabitTracker.Web.csproj": {}
+  },
+  "projects": {
+    "C:\\claude project\\Habbit-tracker\\HabitTracker.Application\\HabitTracker.Application.csproj": {
+      "version": "1.0.0",
+      "restore": {
+        "projectUniqueName": "C:\\claude project\\Habbit-tracker\\HabitTracker.Application\\HabitTracker.Application.csproj",
+        "projectName": "HabitTracker.Application",
+        "projectPath": "C:\\claude project\\Habbit-tracker\\HabitTracker.Application\\HabitTracker.Application.csproj",
+        "packagesPath": "C:\\Users\\nsvystun\\.nuget\\packages\\",
+        "outputPath": "C:\\claude project\\Habbit-tracker\\HabitTracker.Application\\obj\\",
+        "projectStyle": "PackageReference",
+        "configFilePaths": [
+          "C:\\Users\\nsvystun\\AppData\\Roaming\\NuGet\\NuGet.Config"
+        ],
+        "originalTargetFrameworks": [
+          "net9.0"
+        ],
+        "sources": {
+          "https://api.nuget.org/v3/index.json": {}
+        },
+        "frameworks": {
+          "net9.0": {
+            "targetAlias": "net9.0",
+            "projectReferences": {
+              "C:\\claude project\\Habbit-tracker\\HabitTracker.Domain\\HabitTracker.Domain.csproj": {
+                "projectPath": "C:\\claude project\\Habbit-tracker\\HabitTracker.Domain\\HabitTracker.Domain.csproj"
+              }
+            }
+          }
+        },
+        "warningProperties": {
+          "warnAsError": [
+            "NU1605"
+          ]
+        },
+        "restoreAuditProperties": {
+          "enableAudit": "true",
+          "auditLevel": "low",
+          "auditMode": "direct"
+        },
+        "SdkAnalysisLevel": "9.0.300"
+      },
+      "frameworks": {
+        "net9.0": {
+          "targetAlias": "net9.0",
+          "dependencies": {
+            "Microsoft.Extensions.DependencyInjection.Abstractions": {
+              "target": "Package",
+              "version": "[9.0.9, )"
+            }
+          },
+          "imports": [
+            "net461",
+            "net462",
+            "net47",
+            "net471",
+            "net472",
+            "net48",
+            "net481"
+          ],
+          "assetTargetFallback": true,
+          "warn": true,
+          "frameworkReferences": {
+            "Microsoft.NETCore.App": {
+              "privateAssets": "all"
+            }
+          },
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\9.0.315/PortableRuntimeIdentifierGraph.json"
+        }
+      }
+    },
+    "C:\\claude project\\Habbit-tracker\\HabitTracker.Domain\\HabitTracker.Domain.csproj": {
+      "version": "1.0.0",
+      "restore": {
+        "projectUniqueName": "C:\\claude project\\Habbit-tracker\\HabitTracker.Domain\\HabitTracker.Domain.csproj",
+        "projectName": "HabitTracker.Domain",
+        "projectPath": "C:\\claude project\\Habbit-tracker\\HabitTracker.Domain\\HabitTracker.Domain.csproj",
+        "packagesPath": "C:\\Users\\nsvystun\\.nuget\\packages\\",
+        "outputPath": "C:\\claude project\\Habbit-tracker\\HabitTracker.Domain\\obj\\",
+        "projectStyle": "PackageReference",
+        "configFilePaths": [
+          "C:\\Users\\nsvystun\\AppData\\Roaming\\NuGet\\NuGet.Config"
+        ],
+        "originalTargetFrameworks": [
+          "net9.0"
+        ],
+        "sources": {
+          "https://api.nuget.org/v3/index.json": {}
+        },
+        "frameworks": {
+          "net9.0": {
+            "targetAlias": "net9.0",
+            "projectReferences": {}
+          }
+        },
+        "warningProperties": {
+          "warnAsError": [
+            "NU1605"
+          ]
+        },
+        "restoreAuditProperties": {
+          "enableAudit": "true",
+          "auditLevel": "low",
+          "auditMode": "direct"
+        },
+        "SdkAnalysisLevel": "9.0.300"
+      },
+      "frameworks": {
+        "net9.0": {
+          "targetAlias": "net9.0",
+          "imports": [
+            "net461",
+            "net462",
+            "net47",
+            "net471",
+            "net472",
+            "net48",
+            "net481"
+          ],
+          "assetTargetFallback": true,
+          "warn": true,
+          "frameworkReferences": {
+            "Microsoft.NETCore.App": {
+              "privateAssets": "all"
+            }
+          },
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\9.0.315/PortableRuntimeIdentifierGraph.json"
+        }
+      }
+    },
+    "C:\\claude project\\Habbit-tracker\\HabitTracker.Infrastructure\\HabitTracker.Infrastructure.csproj": {
+      "version": "1.0.0",
+      "restore": {
+        "projectUniqueName": "C:\\claude project\\Habbit-tracker\\HabitTracker.Infrastructure\\HabitTracker.Infrastructure.csproj",
+        "projectName": "HabitTracker.Infrastructure",
+        "projectPath": "C:\\claude project\\Habbit-tracker\\HabitTracker.Infrastructure\\HabitTracker.Infrastructure.csproj",
+        "packagesPath": "C:\\Users\\nsvystun\\.nuget\\packages\\",
+        "outputPath": "C:\\claude project\\Habbit-tracker\\HabitTracker.Infrastructure\\obj\\",
+        "projectStyle": "PackageReference",
+        "configFilePaths": [
+          "C:\\Users\\nsvystun\\AppData\\Roaming\\NuGet\\NuGet.Config"
+        ],
+        "originalTargetFrameworks": [
+          "net9.0"
+        ],
+        "sources": {
+          "https://api.nuget.org/v3/index.json": {}
+        },
+        "frameworks": {
+          "net9.0": {
+            "targetAlias": "net9.0",
+            "projectReferences": {
+              "C:\\claude project\\Habbit-tracker\\HabitTracker.Application\\HabitTracker.Application.csproj": {
+                "projectPath": "C:\\claude project\\Habbit-tracker\\HabitTracker.Application\\HabitTracker.Application.csproj"
+              },
+              "C:\\claude project\\Habbit-tracker\\HabitTracker.Domain\\HabitTracker.Domain.csproj": {
+                "projectPath": "C:\\claude project\\Habbit-tracker\\HabitTracker.Domain\\HabitTracker.Domain.csproj"
+              }
+            }
+          }
+        },
+        "warningProperties": {
+          "warnAsError": [
+            "NU1605"
+          ]
+        },
+        "restoreAuditProperties": {
+          "enableAudit": "true",
+          "auditLevel": "low",
+          "auditMode": "direct"
+        },
+        "SdkAnalysisLevel": "9.0.300"
+      },
+      "frameworks": {
+        "net9.0": {
+          "targetAlias": "net9.0",
+          "dependencies": {
+            "Microsoft.AspNetCore.Authentication.Google": {
+              "target": "Package",
+              "version": "[9.0.9, )"
+            },
+            "Microsoft.EntityFrameworkCore.Design": {
+              "include": "Runtime, Build, Native, ContentFiles, Analyzers, BuildTransitive",
+              "suppressParent": "All",
+              "target": "Package",
+              "version": "[9.0.9, )"
+            },
+            "Microsoft.EntityFrameworkCore.Sqlite": {
+              "target": "Package",
+              "version": "[9.0.9, )"
+            }
+          },
+          "imports": [
+            "net461",
+            "net462",
+            "net47",
+            "net471",
+            "net472",
+            "net48",
+            "net481"
+          ],
+          "assetTargetFallback": true,
+          "warn": true,
+          "frameworkReferences": {
+            "Microsoft.AspNetCore.App": {
+              "privateAssets": "none"
+            },
+            "Microsoft.NETCore.App": {
+              "privateAssets": "all"
+            }
+          },
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\9.0.315/PortableRuntimeIdentifierGraph.json"
+        }
+      }
+    },
+    "C:\\claude project\\Habbit-tracker\\HabitTracker.Web\\HabitTracker.Web.csproj": {
+      "version": "1.0.0",
+      "restore": {
+        "projectUniqueName": "C:\\claude project\\Habbit-tracker\\HabitTracker.Web\\HabitTracker.Web.csproj",
+        "projectName": "HabitTracker.Web",
+        "projectPath": "C:\\claude project\\Habbit-tracker\\HabitTracker.Web\\HabitTracker.Web.csproj",
+        "packagesPath": "C:\\Users\\nsvystun\\.nuget\\packages\\",
+        "outputPath": "C:\\claude project\\Habbit-tracker\\HabitTracker.Web\\obj\\",
+        "projectStyle": "PackageReference",
+        "configFilePaths": [
+          "C:\\Users\\nsvystun\\AppData\\Roaming\\NuGet\\NuGet.Config"
+        ],
+        "originalTargetFrameworks": [
+          "net9.0"
+        ],
+        "sources": {
+          "https://api.nuget.org/v3/index.json": {}
+        },
+        "frameworks": {
+          "net9.0": {
+            "targetAlias": "net9.0",
+            "projectReferences": {
+              "C:\\claude project\\Habbit-tracker\\HabitTracker.Application\\HabitTracker.Application.csproj": {
+                "projectPath": "C:\\claude project\\Habbit-tracker\\HabitTracker.Application\\HabitTracker.Application.csproj"
+              },
+              "C:\\claude project\\Habbit-tracker\\HabitTracker.Domain\\HabitTracker.Domain.csproj": {
+                "projectPath": "C:\\claude project\\Habbit-tracker\\HabitTracker.Domain\\HabitTracker.Domain.csproj"
+              },
+              "C:\\claude project\\Habbit-tracker\\HabitTracker.Infrastructure\\HabitTracker.Infrastructure.csproj": {
+                "projectPath": "C:\\claude project\\Habbit-tracker\\HabitTracker.Infrastructure\\HabitTracker.Infrastructure.csproj"
+              }
+            }
+          }
+        },
+        "warningProperties": {
+          "warnAsError": [
+            "NU1605"
+          ]
+        },
+        "restoreAuditProperties": {
+          "enableAudit": "true",
+          "auditLevel": "low",
+          "auditMode": "direct"
+        },
+        "SdkAnalysisLevel": "9.0.300"
+      },
+      "frameworks": {
+        "net9.0": {
+          "targetAlias": "net9.0",
+          "dependencies": {
+            "Microsoft.AspNetCore.Authentication.Google": {
+              "target": "Package",
+              "version": "[9.0.9, )"
+            },
+            "Microsoft.EntityFrameworkCore.Design": {
+              "include": "Runtime, Build, Native, ContentFiles, Analyzers, BuildTransitive",
+              "suppressParent": "All",
+              "target": "Package",
+              "version": "[9.0.9, )"
+            }
+          },
+          "imports": [
+            "net461",
+            "net462",
+            "net47",
+            "net471",
+            "net472",
+            "net48",
+            "net481"
+          ],
+          "assetTargetFallback": true,
+          "warn": true,
+          "frameworkReferences": {
+            "Microsoft.AspNetCore.App": {
+              "privateAssets": "none"
+            },
+            "Microsoft.NETCore.App": {
+              "privateAssets": "all"
+            }
+          },
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\9.0.315/PortableRuntimeIdentifierGraph.json"
+        }
+      }
+    }
+  }
+}

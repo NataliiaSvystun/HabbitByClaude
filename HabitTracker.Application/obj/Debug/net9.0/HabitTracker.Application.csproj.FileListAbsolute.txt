@@ -1,0 +1,15 @@
+C:\claude project\Habbit-tracker\HabitTracker.Application\bin\Debug\net9.0\HabitTracker.Application.deps.json
+C:\claude project\Habbit-tracker\HabitTracker.Application\bin\Debug\net9.0\HabitTracker.Application.dll
+C:\claude project\Habbit-tracker\HabitTracker.Application\bin\Debug\net9.0\HabitTracker.Application.pdb
+C:\claude project\Habbit-tracker\HabitTracker.Application\bin\Debug\net9.0\HabitTracker.Domain.dll
+C:\claude project\Habbit-tracker\HabitTracker.Application\bin\Debug\net9.0\HabitTracker.Domain.pdb
+C:\claude project\Habbit-tracker\HabitTracker.Application\obj\Debug\net9.0\HabitTracker.Application.csproj.AssemblyReference.cache
+C:\claude project\Habbit-tracker\HabitTracker.Application\obj\Debug\net9.0\HabitTracker.Application.GeneratedMSBuildEditorConfig.editorconfig
+C:\claude project\Habbit-tracker\HabitTracker.Application\obj\Debug\net9.0\HabitTracker.Application.AssemblyInfoInputs.cache
+C:\claude project\Habbit-tracker\HabitTracker.Application\obj\Debug\net9.0\HabitTracker.Application.AssemblyInfo.cs
+C:\claude project\Habbit-tracker\HabitTracker.Application\obj\Debug\net9.0\HabitTracker.Application.csproj.CoreCompileInputs.cache
+C:\claude project\Habbit-tracker\HabitTracker.Application\obj\Debug\net9.0\HabitTra.B1C556F9.Up2Date
+C:\claude project\Habbit-tracker\HabitTracker.Application\obj\Debug\net9.0\HabitTracker.Application.dll
+C:\claude project\Habbit-tracker\HabitTracker.Application\obj\Debug\net9.0\refint\HabitTracker.Application.dll
+C:\claude project\Habbit-tracker\HabitTracker.Application\obj\Debug\net9.0\HabitTracker.Application.pdb
+C:\claude project\Habbit-tracker\HabitTracker.Application\obj\Debug\net9.0\ref\HabitTracker.Application.dll

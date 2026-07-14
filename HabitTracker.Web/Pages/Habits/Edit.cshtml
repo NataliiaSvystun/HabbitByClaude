@@ -1,0 +1,67 @@
+@page "{id:guid}"
+@model HabitTracker.Web.Pages.Habits.EditModel
+@using HabitTracker.Domain.Enums
+@{
+    ViewData["Title"] = "Edit Habit";
+}
+
+<h1 class="mb-4">Edit Habit</h1>
+
+<div asp-validation-summary="All" class="text-danger"></div>
+
+@if (Model.Habit is { Status: HabitStatus.Archived })
+{
+    <div class="alert alert-secondary">This habit is archived and read-only.</div>
+}
+
+<form method="post" class="col-md-6">
+    <input type="hidden" asp-for="Id" />
+    <fieldset disabled="@(Model.Habit?.Status == HabitStatus.Archived)">
+        <div class="mb-3">
+            <label asp-for="Input.Name" class="form-label"></label>
+            <input asp-for="Input.Name" class="form-control" />
+            <span asp-validation-for="Input.Name" class="text-danger"></span>
+        </div>
+        <div class="mb-3">
+            <label asp-for="Input.Description" class="form-label"></label>
+            <textarea asp-for="Input.Description" class="form-control"></textarea>
+            <span asp-validation-for="Input.Description" class="text-danger"></span>
+        </div>
+        <button type="submit" class="btn btn-primary">Save</button>
+    </fieldset>
+    <a asp-page="/Habits/Index" class="btn btn-outline-secondary">Back</a>
+</form>
+
+<hr />
+
+<div class="d-flex gap-2 flex-wrap">
+    @if (Model.Habit?.Status != HabitStatus.Active)
+    {
+        <form method="post" asp-page-handler="ChangeStatus" asp-route-status="@HabitStatus.Active">
+            <input type="hidden" asp-for="Id" />
+            <button type="submit" class="btn btn-outline-success">Activate</button>
+        </form>
+    }
+    @if (Model.Habit?.Status == HabitStatus.Active)
+    {
+        <form method="post" asp-page-handler="ChangeStatus" asp-route-status="@HabitStatus.Paused">
+            <input type="hidden" asp-for="Id" />
+            <button type="submit" class="btn btn-outline-warning">Pause</button>
+        </form>
+    }
+    @if (Model.Habit?.Status != HabitStatus.Archived)
+    {
+        <form method="post" asp-page-handler="ChangeStatus" asp-route-status="@HabitStatus.Archived">
+            <input type="hidden" asp-for="Id" />
+            <button type="submit" class="btn btn-outline-secondary">Archive</button>
+        </form>
+    }
+    <form method="post" asp-page-handler="Delete" onsubmit="return confirm('Delete this habit and all its check-ins?');">
+        <input type="hidden" asp-for="Id" />
+        <button type="submit" class="btn btn-outline-danger">Delete</button>
+    </form>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

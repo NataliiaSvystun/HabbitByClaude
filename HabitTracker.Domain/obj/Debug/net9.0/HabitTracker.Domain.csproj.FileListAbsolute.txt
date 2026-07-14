@@ -1,0 +1,11 @@
+C:\claude project\Habbit-tracker\HabitTracker.Domain\bin\Debug\net9.0\HabitTracker.Domain.deps.json
+C:\claude project\Habbit-tracker\HabitTracker.Domain\bin\Debug\net9.0\HabitTracker.Domain.dll
+C:\claude project\Habbit-tracker\HabitTracker.Domain\bin\Debug\net9.0\HabitTracker.Domain.pdb
+C:\claude project\Habbit-tracker\HabitTracker.Domain\obj\Debug\net9.0\HabitTracker.Domain.GeneratedMSBuildEditorConfig.editorconfig
+C:\claude project\Habbit-tracker\HabitTracker.Domain\obj\Debug\net9.0\HabitTracker.Domain.AssemblyInfoInputs.cache
+C:\claude project\Habbit-tracker\HabitTracker.Domain\obj\Debug\net9.0\HabitTracker.Domain.AssemblyInfo.cs
+C:\claude project\Habbit-tracker\HabitTracker.Domain\obj\Debug\net9.0\HabitTracker.Domain.csproj.CoreCompileInputs.cache
+C:\claude project\Habbit-tracker\HabitTracker.Domain\obj\Debug\net9.0\HabitTracker.Domain.dll
+C:\claude project\Habbit-tracker\HabitTracker.Domain\obj\Debug\net9.0\refint\HabitTracker.Domain.dll
+C:\claude project\Habbit-tracker\HabitTracker.Domain\obj\Debug\net9.0\HabitTracker.Domain.pdb
+C:\claude project\Habbit-tracker\HabitTracker.Domain\obj\Debug\net9.0\ref\HabitTracker.Domain.dll

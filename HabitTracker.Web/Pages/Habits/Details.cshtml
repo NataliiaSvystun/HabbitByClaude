@@ -1,0 +1,81 @@
+@page "{id:guid}"
+@model HabitTracker.Web.Pages.Habits.DetailsModel
+@using HabitTracker.Domain.Enums
+@{
+    ViewData["Title"] = Model.Details.Habit.Name;
+    var habit = Model.Details.Habit;
+    var monthName = new DateOnly(Model.Details.Year, Model.Details.Month, 1).ToString("MMMM yyyy");
+    var prevMonth = new DateOnly(Model.Details.Year, Model.Details.Month, 1).AddMonths(-1);
+    var nextMonth = new DateOnly(Model.Details.Year, Model.Details.Month, 1).AddMonths(1);
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h1>@habit.Name</h1>
+    <a asp-page="/Habits/Edit" asp-route-id="@Model.Id" class="btn btn-outline-secondary">Edit</a>
+</div>
+
+@if (!string.IsNullOrWhiteSpace(habit.Description))
+{
+    <p class="text-muted">@habit.Description</p>
+}
+
+@if (Model.ErrorMessage is not null)
+{
+    <div class="alert alert-warning">@Model.ErrorMessage</div>
+}
+
+<div class="row mb-4">
+    <div class="col-md-3">
+        <div class="card text-center"><div class="card-body"><h6>Current streak</h6><p class="fs-3 mb-0">@habit.CurrentStreak</p></div></div>
+    </div>
+    <div class="col-md-3">
+        <div class="card text-center"><div class="card-body"><h6>Best streak</h6><p class="fs-3 mb-0">@habit.BestStreak</p></div></div>
+    </div>
+    <div class="col-md-3">
+        <div class="card text-center"><div class="card-body"><h6>Total check-ins</h6><p class="fs-3 mb-0">@habit.TotalCheckIns</p></div></div>
+    </div>
+    <div class="col-md-3">
+        <div class="card text-center"><div class="card-body"><h6>Status</h6><p class="fs-5 mb-0">@habit.Status</p></div></div>
+    </div>
+</div>
+
+@if (habit.Status == HabitStatus.Active)
+{
+    <form method="post" asp-page-handler="@(habit.CompletedToday ? "RemoveCheckIn" : "CheckIn")" class="mb-4">
+        <button type="submit" class="btn @(habit.CompletedToday ? "btn-outline-danger" : "btn-primary")">
+            @(habit.CompletedToday ? "Undo today's check-in" : "Check in today")
+        </button>
+    </form>
+}
+
+<h4>This week</h4>
+<div class="d-flex gap-2 mb-4">
+    @foreach (var day in Model.Details.WeeklyDays)
+    {
+        <div class="text-center">
+            <div class="small text-muted">@day.Date.ToString("ddd")</div>
+            <div class="rounded-circle d-flex align-items-center justify-content-center @(day.CheckedIn ? "bg-success text-white" : "bg-light border")"
+                 style="width: 40px; height: 40px;">
+                @day.Date.Day
+            </div>
+        </div>
+    }
+</div>
+
+<h4>
+    Monthly view
+    <div class="btn-group btn-group-sm ms-2">
+        <a class="btn btn-outline-secondary" asp-route-id="@Model.Id" asp-route-year="@prevMonth.Year" asp-route-month="@prevMonth.Month">&laquo;</a>
+        <span class="btn btn-outline-secondary disabled">@monthName</span>
+        <a class="btn btn-outline-secondary" asp-route-id="@Model.Id" asp-route-year="@nextMonth.Year" asp-route-month="@nextMonth.Month">&raquo;</a>
+    </div>
+</h4>
+<div class="d-flex flex-wrap gap-2 mb-4">
+    @foreach (var day in Model.Details.MonthlyDays)
+    {
+        <div class="rounded d-flex align-items-center justify-content-center @(day.CheckedIn ? "bg-success text-white" : "bg-light border")"
+             style="width: 36px; height: 36px;" title="@day.Date.ToString("yyyy-MM-dd")">
+            @day.Date.Day
+        </div>
+    }
+</div>

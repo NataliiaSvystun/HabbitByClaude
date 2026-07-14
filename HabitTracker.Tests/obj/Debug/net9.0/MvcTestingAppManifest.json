@@ -1,0 +1,6 @@
+{
+  "HabitTracker.Application, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null": "C:\\claude project\\Habbit-tracker\\HabitTracker.Application",
+  "HabitTracker.Domain, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null": "C:\\claude project\\Habbit-tracker\\HabitTracker.Domain",
+  "HabitTracker.Infrastructure, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null": "C:\\claude project\\Habbit-tracker\\HabitTracker.Infrastructure",
+  "HabitTracker.Web, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null": "C:\\claude project\\Habbit-tracker\\HabitTracker.Web"
+}

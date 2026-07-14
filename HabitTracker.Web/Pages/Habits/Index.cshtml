@@ -1,0 +1,96 @@
+@page
+@model HabitTracker.Web.Pages.Habits.IndexModel
+@using HabitTracker.Domain.Enums
+@{
+    ViewData["Title"] = "Habits";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h1>Habits</h1>
+    <a asp-page="/Habits/Create" class="btn btn-primary">Create habit</a>
+</div>
+
+<form method="get" class="row g-2 mb-4">
+    <div class="col-md-4">
+        <input type="text" name="SearchText" value="@Model.SearchText" class="form-control" placeholder="Search by name or description" />
+    </div>
+    <div class="col-md-3">
+        <select name="Status" class="form-select" asp-items="Html.GetEnumSelectList<HabitStatus>()">
+            <option value="">All statuses</option>
+        </select>
+    </div>
+    <div class="col-md-3">
+        <select name="CompletedToday" class="form-select">
+            <option value="">Any completion</option>
+            <option value="true" selected="@(Model.CompletedToday == true)">Completed today</option>
+            <option value="false" selected="@(Model.CompletedToday == false)">Not completed today</option>
+        </select>
+    </div>
+    <div class="col-md-2">
+        <button type="submit" class="btn btn-outline-primary w-100">Filter</button>
+    </div>
+</form>
+
+@if (Model.Result.Items.Count == 0)
+{
+    <div class="alert alert-info">No habits match your filters.</div>
+}
+else
+{
+    <div class="table-responsive">
+        <table class="table align-middle">
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Status</th>
+                    <th>Current streak</th>
+                    <th>Best streak</th>
+                    <th>Today</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var habit in Model.Result.Items)
+                {
+                    <tr>
+                        <td><a asp-page="/Habits/Details" asp-route-id="@habit.Id">@habit.Name</a></td>
+                        <td>@habit.Status</td>
+                        <td>@habit.CurrentStreak</td>
+                        <td>@habit.BestStreak</td>
+                        <td>
+                            @if (habit.CompletedToday)
+                            {
+                                <span class="badge text-bg-success">Yes</span>
+                            }
+                            else
+                            {
+                                <span class="badge text-bg-secondary">No</span>
+                            }
+                        </td>
+                        <td>
+                            <a asp-page="/Habits/Edit" asp-route-id="@habit.Id" class="btn btn-sm btn-outline-secondary">Edit</a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+
+    @if (Model.TotalPages > 1)
+    {
+        <nav>
+            <ul class="pagination">
+                @for (var i = 1; i <= Model.TotalPages; i++)
+                {
+                    <li class="page-item @(i == Model.PageNumber ? "active" : "")">
+                        <a class="page-link" asp-page="/Habits/Index"
+                           asp-route-Page="@i"
+                           asp-route-SearchText="@Model.SearchText"
+                           asp-route-Status="@Model.Status"
+                           asp-route-CompletedToday="@Model.CompletedToday">@i</a>
+                    </li>
+                }
+            </ul>
+        </nav>
+    }
+}
